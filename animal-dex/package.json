@@ -1,0 +1,9 @@
+{
+  "name": "animal-dex",
+  "version": "1.0.0",
+  "private": true,
+  "description": "가족용 동물 도감 (Vercel + Notion)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test", "dev": "node dev-server.js" }
+}

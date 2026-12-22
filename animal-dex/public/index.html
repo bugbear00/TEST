@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f5a46">
+<title>우리 가족 동물 도감</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>우리 가족 동물 도감</h1>
+  <p id="summary" aria-live="polite"></p>
+</header>
+
+<form id="login" hidden>
+  <label for="password">가족 비밀번호</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button class="primary">들어가기</button>
+  <p class="error" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <section id="view-add" hidden>
+    <label class="pick">
+      <input id="files" type="file" accept="image/*" multiple>
+      <span>사진 찍기 · 고르기</span>
+    </label>
+    <form id="add" hidden>
+      <ul id="queue"></ul>
+      <label for="finder">누가 찾았나요?</label>
+      <input id="finder" list="finders" maxlength="30" autocomplete="off" required>
+      <datalist id="finders"></datalist>
+      <label for="place">어디에서 찾았나요?</label>
+      <input id="place" list="places" maxlength="100" autocomplete="off" placeholder="예: 서울대공원">
+      <datalist id="places"></datalist>
+      <button id="here" type="button">지금 이 자리에서 찍었어요</button>
+      <p id="here-note" class="note" aria-live="polite"></p>
+      <label for="memo">메모 (안 써도 돼요)</label>
+      <input id="memo" maxlength="500" autocomplete="off">
+      <button id="send" class="primary">도감에 보내기</button>
+    </form>
+    <p id="add-note" class="note" aria-live="polite">사진을 보내면 Claude가 하루에 한 번 모아서 이름을 찾아 줘요.</p>
+  </section>
+
+  <section id="view-dex" hidden>
+    <div class="switch" role="group" aria-label="보는 방법">
+      <button data-mode="number" aria-pressed="true">번호순</button>
+      <button data-mode="tree" aria-pressed="false">분류별</button>
+    </div>
+    <div id="dex"></div>
+  </section>
+
+  <section id="view-log" hidden><div id="log"></div></section>
+</main>
+
+<nav id="tabs" hidden>
+  <a href="#add">사진 올리기</a>
+  <a href="#dex">도감</a>
+  <a href="#log">발견 기록</a>
+</nav>
+
+<dialog id="detail"><button class="close" aria-label="닫기">닫기</button><div id="detail-body"></div></dialog>
+
+<script src="exifr.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -54,7 +54,7 @@ export const parseCandidates = (s) =>
 export function toSpecies({ id, properties: p }) {
   return {
     id,
-    no: p['번호']?.unique_id?.number ?? null,
+    no: p['번호']?.number ?? p['번호']?.unique_id?.number ?? null,
     name: text(p['이름']),
     sci: text(p['학명']),
     kingdom: text(p['계']),

@@ -7,7 +7,7 @@ const rt = (s) => ({ rich_text: [{ plain_text: s }] });
 const animal = (n, name, sci, cls, order, family, genus) => ({
   id: uuid(n), parent: { data_source_id: SP },
   properties: {
-    번호: { unique_id: { number: n } }, 이름: { title: [{ plain_text: name }] }, 학명: rt(sci), 계: rt('동물계 Animalia'),
+    번호: { number: n }, 이름: { title: [{ plain_text: name }] }, 학명: rt(sci), 계: rt('동물계 Animalia'),
     문: rt(cls.startsWith('곤충') ? '절지동물문 Arthropoda' : '척삭동물문 Chordata'), 강: { select: { name: cls } },
     목: rt(order), 과: rt(family), 속: rt(genus), 설명: rt(`${name} 설명이에요.`), 'GBIF 확인': { checkbox: false },
   },
